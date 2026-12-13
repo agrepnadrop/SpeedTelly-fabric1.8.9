@@ -1,6 +1,6 @@
 plugins {
-    id 'net.fabricmc.fabric-loom-remap' version '1.18-SNAPSHOT'
-    id 'ploceus' version '1.18-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom-remap' version '1.17-SNAPSHOT'
+    id 'ploceus' version '1.17-SNAPSHOT'
 }
 
 base {
@@ -25,7 +25,9 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-    mappings ploceus.featherMappings(project.feather_build)
+    // This source tree retains the original Forge/MCP 1.8.9 names.
+    // Use MCP stable_20 directly rather than Feather's distinct named namespace.
+    mappings ploceus.mcpMappings(project.mcp_channel, project.minecraft_version, project.mcp_build)
     ploceus.dependOsl(project.osl_version)
 
     annotationProcessor 'net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7'
