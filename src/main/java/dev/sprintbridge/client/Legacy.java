@@ -4,7 +4,6 @@ import java.nio.file.*;
 import java.nio.charset.*;
 import java.io.IOException;
 import java.util.*;
-import java.lang.reflect.Method;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.settings.KeyBinding;
@@ -16,22 +15,13 @@ import net.minecraft.item.*;
 import net.minecraft.util.*;
 
 final class Legacy {
-    private static final Method USE = findMethod(Minecraft.class, new Class<?>[0], "rightClickMouse", "func_147121_ag");
-    static Method findMethod(Class<?> owner, Class<?>[] parameters, String... names) {
-        for (String name : names) {
-            try {
-                Method method = owner.getDeclaredMethod(name, parameters);
-                method.setAccessible(true);
-                return method;
-            } catch (NoSuchMethodException ignored) {
-                // Try the next development/intermediary name.
-            }
-        }
-        throw new IllegalStateException("Could not find method on " + owner.getName() + ": " + Arrays.toString(names));
-    }
-
     static void use(Minecraft mc) {
-        try { USE.invoke(mc); } catch (ReflectiveOperationException ex) { throw new IllegalStateException("Minecraft Use input failed",ex); }
+        // Queue the vanilla Use key for Minecraft's normal input processing.
+        // Calling Minecraft.rightClickMouse reflectively is not mapping-safe
+        // across Forge, Fabric and Ornithe runtime namespaces.
+        if (mc.gameSettings != null && mc.gameSettings.keyBindUseItem != null) {
+            KeyBinding.onTick(mc.gameSettings.keyBindUseItem.getKeyCode());
+        }
     }
     static KeyBinding bind(String id,int code) {
         KeyBinding key=new KeyBinding("key.sprintbridge."+id,code,"key.categories.movement");
@@ -77,8 +67,6 @@ final class Legacy {
         Box feet=getBoundingBox(p);
         Optional<BlockPos> current = supportAt(p, feet);
         if (current.isPresent()) return current;
-        // 1.8 resolves the downward collision before applying horizontal travel.
-        // On an overhanging landing the supporting block is beneath the previous footprint.
         return supportAt(p, feet.offset(p.prevPosX-p.posX, 0, p.prevPosZ-p.posZ));
     }
     private static Optional<BlockPos> supportAt(EntityPlayerSP p, Box feet) {
