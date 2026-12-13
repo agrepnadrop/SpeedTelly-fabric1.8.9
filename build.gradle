@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.18-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom-remap' version '1.18-SNAPSHOT'
     id 'ploceus' version '1.18-SNAPSHOT'
 }
 
@@ -33,6 +33,7 @@ dependencies {
 
 loom {
     mixin {
+        useLegacyMixinAp = true
         defaultRefmapName = 'sprintbridge.refmap.json'
     }
 }
