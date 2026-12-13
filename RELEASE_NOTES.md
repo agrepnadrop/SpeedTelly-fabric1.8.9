@@ -12,3 +12,6 @@ Target: Minecraft 1.8.9 / OneClient 2.14.1 / Fabric Loader 0.20.1 / Calamus Gen 
 ## Validation
 
 The release workflow performs a clean Java 25 Gradle build and checks the contents of the remapped runtime JAR. A real OneClient launch and in-game smoke test are not available in GitHub Actions, so this is marked as a prerelease pending that final client-side validation.
+
+
+Release workflow registration complete: the release job is now available from the default branch and will run on this release branch update.
