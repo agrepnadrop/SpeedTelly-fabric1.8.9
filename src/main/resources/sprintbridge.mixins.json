@@ -9,8 +9,7 @@
     "MinecraftTickMixin",
     "PlayerMovementMixin",
     "EntityRendererMixin",
-    "ControlsMenuMixin",
-    "GuiConnectingMixin"
+    "ControlsMenuMixin"
   ],
   "injectors": {
     "defaultRequire": 1
