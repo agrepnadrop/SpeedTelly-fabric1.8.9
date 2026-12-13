@@ -1,0 +1,165 @@
+﻿
+src\main\java\dev\sprintbridge\client\BlockStackCycle.java:3:import net.minecraft.block.Block;
+src\main\java\dev\sprintbridge\client\BlockStackCycle.java:4:import net.minecraft.block.state.IBlockState;
+src\main\java\dev\sprintbridge\client\BlockStackCycle.java:5:import net.minecraft.entity.player.EntityPlayer;
+src\main\java\dev\sprintbridge\client\BlockStackCycle.java:6:import net.minecraft.world.World;
+src\main\java\dev\sprintbridge\client\BlockStackCycle.java:7:import net.minecraft.entity.player.InventoryPlayer;
+src\main\java\dev\sprintbridge\client\BlockStackCycle.java:8:import net.minecraft.item.*;
+src\main\java\dev\sprintbridge\client\BlockStackCycle.java:9:import net.minecraft.util.*;
+src\main\java\dev\sprintbridge\client\Box.java:4:import net.minecraft.util.*;
+src\main\java\dev\sprintbridge\client\BridgeAim.java:3:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\BridgeAim.java:4:import net.minecraft.client.entity.EntityPlayerSP;
+src\main\java\dev\sprintbridge\client\BridgeAim.java:5:import net.minecraft.client.multiplayer.WorldClient;
+src\main\java\dev\sprintbridge\client\BridgeAim.java:6:import net.minecraft.client.settings.*;
+src\main\java\dev\sprintbridge\client\BridgeAim.java:7:import net.minecraft.block.*;
+src\main\java\dev\sprintbridge\client\BridgeAim.java:8:import net.minecraft.block.state.IBlockState;
+src\main\java\dev\sprintbridge\client\BridgeAim.java:9:import net.minecraft.entity.player.InventoryPlayer;
+src\main\java\dev\sprintbridge\client\BridgeAim.java:10:import net.minecraft.item.*;
+src\main\java\dev\sprintbridge\client\BridgeAim.java:11:import net.minecraft.util.*;
+src\main\java\dev\sprintbridge\client\ClassicRebound.java:3:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\ClassicRebound.java:4:import net.minecraft.client.entity.EntityPlayerSP;
+src\main\java\dev\sprintbridge\client\ClassicRebound.java:5:import net.minecraft.client.multiplayer.WorldClient;
+src\main\java\dev\sprintbridge\client\ClassicRebound.java:6:import net.minecraft.client.settings.*;
+src\main\java\dev\sprintbridge\client\ClassicRebound.java:7:import net.minecraft.block.*;
+src\main\java\dev\sprintbridge\client\ClassicRebound.java:8:import net.minecraft.block.state.IBlockState;
+src\main\java\dev\sprintbridge\client\ClassicRebound.java:9:import net.minecraft.entity.player.InventoryPlayer;
+src\main\java\dev\sprintbridge\client\ClassicRebound.java:10:import net.minecraft.item.*;
+src\main\java\dev\sprintbridge\client\ClassicRebound.java:11:import net.minecraft.util.*;
+src\main\java\dev\sprintbridge\client\CreditArtwork.java:8:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\CreditArtwork.java:9:import net.minecraft.client.gui.Gui;
+src\main\java\dev\sprintbridge\client\CreditArtwork.java:10:import net.minecraft.client.renderer.GlStateManager;
+src\main\java\dev\sprintbridge\client\CreditArtwork.java:11:import net.minecraft.client.renderer.texture.DynamicTexture;
+src\main\java\dev\sprintbridge\client\CreditArtwork.java:12:import net.minecraft.util.ResourceLocation;
+src\main\java\dev\sprintbridge\client\FinishView.java:3:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\FinishView.java:4:import net.minecraft.util.BlockPos;
+src\main\java\dev\sprintbridge\client\FinishView.java:5:import net.minecraft.util.MovingObjectPosition;
+src\main\java\dev\sprintbridge\client\FinishView.java:6:import net.minecraft.block.BlockBasePressurePlate;
+src\main\java\dev\sprintbridge\client\FlatBridge.java:3:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\FlatBridge.java:4:import net.minecraft.client.entity.EntityPlayerSP;
+src\main\java\dev\sprintbridge\client\FlatBridge.java:5:import net.minecraft.client.multiplayer.WorldClient;
+src\main\java\dev\sprintbridge\client\FlatBridge.java:6:import net.minecraft.client.settings.*;
+src\main\java\dev\sprintbridge\client\FlatBridge.java:7:import net.minecraft.block.*;
+src\main\java\dev\sprintbridge\client\FlatBridge.java:8:import net.minecraft.block.state.IBlockState;
+src\main\java\dev\sprintbridge\client\FlatBridge.java:9:import net.minecraft.entity.player.InventoryPlayer;
+src\main\java\dev\sprintbridge\client\FlatBridge.java:10:import net.minecraft.item.*;
+src\main\java\dev\sprintbridge\client\FlatBridge.java:11:import net.minecraft.util.*;
+src\main\java\dev\sprintbridge\client\FlatStrokePlanner.java:3:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\FlatStrokePlanner.java:4:import net.minecraft.client.entity.EntityPlayerSP;
+src\main\java\dev\sprintbridge\client\FlatStrokePlanner.java:5:import net.minecraft.client.multiplayer.WorldClient;
+src\main\java\dev\sprintbridge\client\FlatStrokePlanner.java:6:import net.minecraft.client.settings.*;
+src\main\java\dev\sprintbridge\client\FlatStrokePlanner.java:7:import net.minecraft.block.*;
+src\main\java\dev\sprintbridge\client\FlatStrokePlanner.java:8:import net.minecraft.block.state.IBlockState;
+src\main\java\dev\sprintbridge\client\FlatStrokePlanner.java:9:import net.minecraft.entity.player.InventoryPlayer;
+src\main\java\dev\sprintbridge\client\FlatStrokePlanner.java:10:import net.minecraft.item.*;
+src\main\java\dev\sprintbridge\client\FlatStrokePlanner.java:11:import net.minecraft.util.*;
+src\main\java\dev\sprintbridge\client\LandingPreview.java:3:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\LandingPreview.java:4:import net.minecraft.client.entity.EntityPlayerSP;
+src\main\java\dev\sprintbridge\client\LandingPreview.java:5:import net.minecraft.client.multiplayer.WorldClient;
+src\main\java\dev\sprintbridge\client\LandingPreview.java:6:import net.minecraft.client.settings.*;
+src\main\java\dev\sprintbridge\client\LandingPreview.java:7:import net.minecraft.block.*;
+src\main\java\dev\sprintbridge\client\LandingPreview.java:8:import net.minecraft.block.state.IBlockState;
+src\main\java\dev\sprintbridge\client\LandingPreview.java:9:import net.minecraft.entity.player.InventoryPlayer;
+src\main\java\dev\sprintbridge\client\LandingPreview.java:10:import net.minecraft.item.*;
+src\main\java\dev\sprintbridge\client\LandingPreview.java:11:import net.minecraft.util.*;
+src\main\java\dev\sprintbridge\client\Legacy.java:8:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\Legacy.java:9:import net.minecraft.client.entity.EntityPlayerSP;
+src\main\java\dev\sprintbridge\client\Legacy.java:10:import net.minecraft.client.settings.KeyBinding;
+src\main\java\dev\sprintbridge\client\Legacy.java:11:import net.minecraft.client.multiplayer.WorldClient;
+src\main\java\dev\sprintbridge\client\Legacy.java:12:import net.minecraft.block.Block;
+src\main\java\dev\sprintbridge\client\Legacy.java:13:import net.minecraft.block.state.IBlockState;
+src\main\java\dev\sprintbridge\client\Legacy.java:14:import net.minecraft.potion.Potion;
+src\main\java\dev\sprintbridge\client\Legacy.java:15:import net.minecraft.item.*;
+src\main\java\dev\sprintbridge\client\Legacy.java:16:import net.minecraft.util.*;
+src\main\java\dev\sprintbridge\client\MovementKeys.java:6:import net.minecraft.client.settings.GameSettings;
+src\main\java\dev\sprintbridge\client\MovementKeys.java:7:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\MovementKeys.java:8:import net.minecraft.client.settings.KeyBinding;
+src\main\java\dev\sprintbridge\client\OffsetScreen.java:6:import net.minecraft.client.gui.GuiButton;
+src\main\java\dev\sprintbridge\client\OffsetScreen.java:7:import net.minecraft.client.gui.GuiScreen;
+src\main\java\dev\sprintbridge\client\OpeningLedge.java:3:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\OpeningLedge.java:4:import net.minecraft.client.entity.EntityPlayerSP;
+src\main\java\dev\sprintbridge\client\OpeningLedge.java:5:import net.minecraft.client.multiplayer.WorldClient;
+src\main\java\dev\sprintbridge\client\OpeningLedge.java:6:import net.minecraft.client.settings.*;
+src\main\java\dev\sprintbridge\client\OpeningLedge.java:7:import net.minecraft.block.*;
+src\main\java\dev\sprintbridge\client\OpeningLedge.java:8:import net.minecraft.block.state.IBlockState;
+src\main\java\dev\sprintbridge\client\OpeningLedge.java:9:import net.minecraft.entity.player.InventoryPlayer;
+src\main\java\dev\sprintbridge\client\OpeningLedge.java:10:import net.minecraft.item.*;
+src\main\java\dev\sprintbridge\client\OpeningLedge.java:11:import net.minecraft.util.*;
+src\main\java\dev\sprintbridge\client\PresetBook.java:3:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\PresetBook.java:4:import net.minecraft.client.entity.EntityPlayerSP;
+src\main\java\dev\sprintbridge\client\PresetBook.java:5:import net.minecraft.client.multiplayer.WorldClient;
+src\main\java\dev\sprintbridge\client\PresetBook.java:6:import net.minecraft.client.settings.*;
+src\main\java\dev\sprintbridge\client\PresetBook.java:7:import net.minecraft.block.*;
+src\main\java\dev\sprintbridge\client\PresetBook.java:8:import net.minecraft.block.state.IBlockState;
+src\main\java\dev\sprintbridge\client\PresetBook.java:9:import net.minecraft.entity.player.InventoryPlayer;
+src\main\java\dev\sprintbridge\client\PresetBook.java:10:import net.minecraft.item.*;
+src\main\java\dev\sprintbridge\client\PresetBook.java:11:import net.minecraft.util.*;
+src\main\java\dev\sprintbridge\client\ServerJoinGuard.java:5:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\ServerJoinGuard.java:6:import net.minecraft.client.gui.GuiDisconnected;
+src\main\java\dev\sprintbridge\client\ServerJoinGuard.java:7:import net.minecraft.client.gui.GuiScreen;
+src\main\java\dev\sprintbridge\client\ServerJoinGuard.java:8:import net.minecraft.client.multiplayer.GuiConnecting;
+src\main\java\dev\sprintbridge\client\ServerJoinGuard.java:9:import net.minecraft.client.multiplayer.ServerData;
+src\main\java\dev\sprintbridge\client\ServerJoinGuard.java:10:import net.minecraft.util.ChatComponentText;
+src\main\java\dev\sprintbridge\client\SpeedFinish.java:3:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\SpeedFinish.java:4:import net.minecraft.client.entity.EntityPlayerSP;
+src\main\java\dev\sprintbridge\client\SpeedFinish.java:5:import net.minecraft.client.multiplayer.WorldClient;
+src\main\java\dev\sprintbridge\client\SpeedFinish.java:6:import net.minecraft.client.settings.*;
+src\main\java\dev\sprintbridge\client\SpeedFinish.java:7:import net.minecraft.block.*;
+src\main\java\dev\sprintbridge\client\SpeedFinish.java:8:import net.minecraft.block.state.IBlockState;
+src\main\java\dev\sprintbridge\client\SpeedFinish.java:9:import net.minecraft.entity.player.InventoryPlayer;
+src\main\java\dev\sprintbridge\client\SpeedFinish.java:10:import net.minecraft.item.*;
+src\main\java\dev\sprintbridge\client\SpeedFinish.java:11:import net.minecraft.util.*;
+src\main\java\dev\sprintbridge\client\SpeedTellyFabric.java:4:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\SpeedTellyFabric.java:5:import net.minecraft.util.MouseHelper;
+src\main\java\dev\sprintbridge\client\SpeedTellyScreen.java:6:import net.minecraft.client.renderer.GlStateManager;
+src\main\java\dev\sprintbridge\client\SpeedTellyScreen.java:7:import net.minecraft.client.gui.GuiButton;
+src\main\java\dev\sprintbridge\client\SpeedTellyScreen.java:8:import net.minecraft.client.gui.GuiScreen;
+src\main\java\dev\sprintbridge\client\SpeedTellyScreen.java:9:import net.minecraft.client.gui.GuiTextField;
+src\main\java\dev\sprintbridge\client\SpeedTellyScreen.java:10:import net.minecraft.util.ResourceLocation;
+src\main\java\dev\sprintbridge\client\SprintBridge.java:3:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\SprintBridge.java:4:import net.minecraft.client.entity.EntityPlayerSP;
+src\main\java\dev\sprintbridge\client\SprintBridge.java:5:import net.minecraft.client.multiplayer.WorldClient;
+src\main\java\dev\sprintbridge\client\SprintBridge.java:6:import net.minecraft.client.settings.*;
+src\main\java\dev\sprintbridge\client\SprintBridge.java:7:import net.minecraft.block.*;
+src\main\java\dev\sprintbridge\client\SprintBridge.java:8:import net.minecraft.block.state.IBlockState;
+src\main\java\dev\sprintbridge\client\SprintBridge.java:9:import net.minecraft.entity.player.InventoryPlayer;
+src\main\java\dev\sprintbridge\client\SprintBridge.java:10:import net.minecraft.item.*;
+src\main\java\dev\sprintbridge\client\SprintBridge.java:11:import net.minecraft.util.*;
+src\main\java\dev\sprintbridge\client\UseClick.java:6:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\UseClick.java:7:import net.minecraft.client.settings.KeyBinding;
+src\main\java\dev\sprintbridge\client\Vec3d.java:3:import net.minecraft.util.BlockPos;
+src\main\java\dev\sprintbridge\client\Vec3d.java:4:import net.minecraft.util.EnumFacing;
+src\main\java\dev\sprintbridge\client\Vec3d.java:5:import net.minecraft.util.Vec3;
+src\main\java\dev\sprintbridge\client\mixin\ControlsMenuMixin.java:4:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\mixin\ControlsMenuMixin.java:5:import net.minecraft.client.gui.GuiButton;
+src\main\java\dev\sprintbridge\client\mixin\ControlsMenuMixin.java:6:import net.minecraft.client.gui.GuiControls;
+src\main\java\dev\sprintbridge\client\mixin\ControlsMenuMixin.java:7:import net.minecraft.client.gui.GuiScreen;
+src\main\java\dev\sprintbridge\client\mixin\ControlsMenuMixin.java:16:@Mixin(GuiControls.class)
+src\main\java\dev\sprintbridge\client\mixin\ControlsMenuMixin.java:18:    @Shadow public List<GuiButton> buttonList;
+src\main\java\dev\sprintbridge\client\mixin\ControlsMenuMixin.java:20:    @Inject(method = "initGui()V", at = @At("TAIL"))
+src\main\java\dev\sprintbridge\client\mixin\ControlsMenuMixin.java:25:    @Inject(method = "actionPerformed(Lnet/minecraft/client/gui/GuiButton;)V", at = @At("HEAD"), cancellable = true)
+src\main\java\dev\sprintbridge\client\mixin\EntityRendererMixin.java:4:import net.minecraft.client.renderer.EntityRenderer;
+src\main\java\dev\sprintbridge\client\mixin\EntityRendererMixin.java:10:@Mixin(EntityRenderer.class)
+src\main\java\dev\sprintbridge\client\mixin\EntityRendererMixin.java:12:    @Inject(method = "updateCameraAndRender(FJ)V", at = @At("HEAD"))
+src\main\java\dev\sprintbridge\client\mixin\GuiConnectingMixin.java:5:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\mixin\GuiConnectingMixin.java:6:import net.minecraft.client.gui.GuiScreen;
+src\main\java\dev\sprintbridge\client\mixin\GuiConnectingMixin.java:7:import net.minecraft.client.multiplayer.GuiConnecting;
+src\main\java\dev\sprintbridge\client\mixin\GuiConnectingMixin.java:8:import net.minecraft.client.multiplayer.ServerData;
+src\main\java\dev\sprintbridge\client\mixin\GuiConnectingMixin.java:16:@Mixin(GuiConnecting.class)
+src\main\java\dev\sprintbridge\client\mixin\GuiConnectingMixin.java:18:    @Inject(method = "<init>(Lnet/minecraft/client/gui/GuiScreen;Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/multiplayer/Server
+Data;)V",
+src\main\java\dev\sprintbridge\client\mixin\GuiConnectingMixin.java:26:    @Inject(method = "<init>(Lnet/minecraft/client/gui/GuiScreen;Lnet/minecraft/client/Minecraft;Ljava/lang/String;I)V",
+src\main\java\dev\sprintbridge\client\mixin\MinecraftLifecycleMixin.java:5:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\mixin\MinecraftLifecycleMixin.java:6:import net.minecraft.client.gui.GuiScreen;
+src\main\java\dev\sprintbridge\client\mixin\MinecraftLifecycleMixin.java:12:@Mixin(Minecraft.class)
+src\main\java\dev\sprintbridge\client\mixin\MinecraftLifecycleMixin.java:14:    @Inject(method = "startGame()V", at = @At("RETURN"))
+src\main\java\dev\sprintbridge\client\mixin\MinecraftLifecycleMixin.java:20:    @Inject(method = "displayGuiScreen(Lnet/minecraft/client/gui/GuiScreen;)V", at = @At("HEAD"), cancellable = true)
+src\main\java\dev\sprintbridge\client\mixin\MinecraftTickMixin.java:4:import net.minecraft.client.Minecraft;
+src\main\java\dev\sprintbridge\client\mixin\MinecraftTickMixin.java:10:@Mixin(Minecraft.class)
+src\main\java\dev\sprintbridge\client\mixin\MinecraftTickMixin.java:12:    @Inject(method = "runTick()V", at = @At("HEAD"))
+src\main\java\dev\sprintbridge\client\mixin\MinecraftTickMixin.java:17:    @Inject(method = "runTick()V", at = @At(value = "INVOKE",
+src\main\java\dev\sprintbridge\client\mixin\MinecraftTickMixin.java:23:    @Inject(method = "runTick()V", at = @At("RETURN"))
+src\main\java\dev\sprintbridge\client\mixin\PlayerMovementMixin.java:4:import net.minecraft.client.entity.EntityPlayerSP;
+src\main\java\dev\sprintbridge\client\mixin\PlayerMovementMixin.java:10:@Mixin(EntityPlayerSP.class)
+src\main\java\dev\sprintbridge\client\mixin\PlayerMovementMixin.java:12:    @Inject(method = "onUpdate()V", at = @At("HEAD"))
+
+

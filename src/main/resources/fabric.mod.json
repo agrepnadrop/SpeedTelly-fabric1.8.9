@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "sprintbridge",
+  "version": "${version}",
+  "name": "Speed Telly Mod",
+  "authors": [
+    "DanielAtias"
+  ],
+  "contributors": [
+    "GriGlow (playtester)",
+    "aliaggah (security guardian)"
+  ],
+  "license": "GPL-3.0-only",
+  "description": "Client-side speed telly and flat-bridging assistance, ported from the original Forge 1.8.9 source.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.sprintbridge.client.SpeedTellyFabric"
+    ]
+  },
+  "mixins": [
+    "sprintbridge.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.8.9",
+    "java": ">=25",
+    "osl": ">=0.27.0"
+  }
+}

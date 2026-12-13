@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "dev.sprintbridge.client.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "sprintbridge.refmap.json",
+  "client": [
+    "MinecraftLifecycleMixin",
+    "MinecraftTickMixin",
+    "PlayerMovementMixin",
+    "EntityRendererMixin",
+    "ControlsMenuMixin",
+    "GuiConnectingMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
