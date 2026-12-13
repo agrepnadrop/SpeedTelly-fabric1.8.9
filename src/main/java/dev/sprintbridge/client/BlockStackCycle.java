@@ -10,15 +10,38 @@ import net.minecraft.util.*;
 import dev.sprintbridge.core.AimRandom;
 import static dev.sprintbridge.client.Legacy.*;
 
-
+import java.lang.reflect.Method;
 import java.util.Arrays;
 
 /** Select the next hotbar slot using the same local selection as the scroll wheel. */
 final class BlockStackCycle {
+    private static final Class<?>[] ACTIVATION_PARAMETERS = {
+            World.class, BlockPos.class, IBlockState.class, EntityPlayer.class, EnumFacing.class,
+            float.class, float.class, float.class
+    };
+
+    private static final ClassValue<Boolean> HAS_PLAIN_USE = new ClassValue<Boolean>() {
+        @Override
+        protected Boolean computeValue(Class<?> type) {
+            // Method names differ between MCP and intermediary mappings. Inspect the
+            // stable JVM signature instead, walking superclasses for overrides.
+            for (Class<?> current = type; current != null && current != Block.class;
+                 current = current.getSuperclass()) {
+                for (Method method : current.getDeclaredMethods()) {
+                    if (method.getReturnType() == boolean.class
+                            && Arrays.equals(method.getParameterTypes(), ACTIVATION_PARAMETERS)) {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+    };
+
     static boolean eligible(ItemStack stack) {
         if (stack == null || stack.stackSize <= 0 || !(stack.getItem() instanceof ItemBlock)) return false;
         Block block = ((ItemBlock)stack.getItem()).getBlock();
-        return block.isFullCube();
+        return block.isFullCube() && HAS_PLAIN_USE.get(block.getClass());
     }
 
     private int slot = -1;
