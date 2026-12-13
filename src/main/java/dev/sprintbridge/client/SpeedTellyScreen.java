@@ -100,7 +100,7 @@ public final class SpeedTellyScreen extends GuiScreen {
         field.setText(Integer.toString(amount));
     }
 
-    @Override protected void mouseClicked(int x, int y, int key) throws IOException {
+    @Override protected void mouseClicked(int x, int y, int key) {
         if (field != null) field.mouseClicked(x, y, key);
         dragging = page == 0 && key == 0 && x >= left && x < left + wide - 46 && y >= top + 114 && y <= top + 138;
         if (dragging) drag(x);
@@ -113,7 +113,7 @@ public final class SpeedTellyScreen extends GuiScreen {
         dragging = false;
         super.mouseReleased(x, y, key);
     }
-    @Override protected void keyTyped(char ch, int key) throws IOException {
+    @Override protected void keyTyped(char ch, int key) {
         if (key == Keyboard.KEY_ESCAPE) { closePage(); return; }
         if (field != null && field.isFocused()) {
             String before = field.getText();
