@@ -19,18 +19,15 @@ public final class ServerJoinGuard {
 
     private ServerJoinGuard() {}
 
-    /** Called from each GuiConnecting constructor before its connector thread starts. */
-    public static synchronized boolean deny(Object connection, Object parent, Object target) {
-        String address = target instanceof ServerData
-                ? ((ServerData) target).serverIP
-                : (target instanceof String ? (String) target : null);
+    /** Called at the head of GuiConnecting.connect, before its network thread is created. */
+    public static synchronized boolean deny(Object connection, Object parent, String address) {
         if (!ServerPolicy.blocked(address)) return false;
         REJECTIONS.put(connection, new GuiDisconnected((GuiScreen) parent,
                 "connect.failed", new ChatComponentText(ServerPolicy.BLOCKED)));
         return true;
     }
 
-    /** Called from Minecraft.displayGuiScreen to replace the cancelled connection screen. */
+    /** Replaces a rejected GuiConnecting screen before it becomes visible. */
     public static synchronized GuiScreen takeRejection(Object screen) {
         return REJECTIONS.remove(screen);
     }
