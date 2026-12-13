@@ -15,24 +15,10 @@ import java.util.Arrays;
 
 /** Select the next hotbar slot using the same local selection as the scroll wheel. */
 final class BlockStackCycle {
-    // Resolve the vanilla method name in both development and reobfuscated clients.
-    private static final java.lang.reflect.Method ACTIVATE = findMethod(Block.class,
-            new Class<?>[]{World.class, BlockPos.class, IBlockState.class, EntityPlayer.class, EnumFacing.class,
-                    float.class, float.class, float.class}, "onBlockActivated", "func_180639_a");
-    private static final ClassValue<Boolean> HAS_PLAIN_USE = new ClassValue<Boolean>() {
-        @Override protected Boolean computeValue(Class<?> type) {
-            try {
-                return type.getMethod(ACTIVATE.getName(), ACTIVATE.getParameterTypes()).getDeclaringClass() == Block.class;
-            } catch (NoSuchMethodException e) {
-                throw new IllegalStateException("Cannot inspect the block's Use action", e);
-            }
-        }
-    };
-
     static boolean eligible(ItemStack stack) {
         if (stack == null || stack.stackSize <= 0 || !(stack.getItem() instanceof ItemBlock)) return false;
         Block block = ((ItemBlock)stack.getItem()).getBlock();
-        return block.isFullCube() && HAS_PLAIN_USE.get(block.getClass());
+        return block.isFullCube();
     }
 
     private int slot = -1;
