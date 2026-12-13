@@ -1,48 +1,41 @@
-# Speed Telly — Fabric/Ornithe Gen 2 port for Minecraft 1.8.9
+# Speed Telly — Fabric / Ornithe Gen 2 for Minecraft 1.8.9
 
-This project ports the original `forge-1.8.9` implementation of Speed Telly 1.7.13 to the Fabric Loader runtime used by OneClient. The supplied OneClient log identifies Fabric Loader 0.20.1, Calamus Intermediary Gen 2, OSL 0.27.0, Mixin 0.8.7 and Java 25.0.5. The project is therefore built with Ploceus + Feather mappings (Gen 2), not Yarn mappings for modern Fabric.
+A Fabric-side port of Speed Telly 1.7.13 targeting the Minecraft 1.8.9 runtime used by OneClient 2.14.1. The build targets Fabric Loader 0.20.1, Calamus Intermediary Gen 2, OSL 0.27.0, Mixin 0.8.7 and Java 25.
 
 ## Build
 
 Requirements: JDK 25 and internet access for the Gradle wrapper and dependency resolution.
 
-On Windows, open CMD in this directory and run:
+On Windows, run:
 
 ```bat
 build.bat
 ```
 
-Or run manually:
+Or:
 
 ```bat
 gradlew.bat clean build
 ```
 
-The installable remapped mod is produced by Loom in `build/libs/` (use the non-`-dev` jar if both dev and remapped artifacts are shown). Do not install the sources jar or a `-dev` jar.
+Install the remapped runtime JAR from `build/libs/`. Do not install the sources JAR or a `-dev` JAR.
 
 ## Installation
 
-Copy the remapped `.jar` to the OneClient cluster's `mods` folder and fully restart the client. Keep only one Speed Telly build installed at a time.
+Copy the remapped `.jar` into the OneClient 1.8.9 instance's `mods` folder. Remove older Speed Telly builds first, then fully restart OneClient.
 
-## Important status
+## Port details
 
-This is a porting workspace, not a verified release yet. The code has not been compiled or run against a local OneClient installation in this environment because Gradle and dependency hosts are not reachable from the build sandbox. In particular, first runtime validation must confirm that all Mixin injection points resolve with the exact Feather Gen 2 mappings used by OneClient. Do not treat this workspace as a tested release until `gradlew.bat clean build` succeeds and the client starts without Mixin errors.
+- Original movement, placement, aiming, finish logic and configuration screens are retained.
+- Forge bootstrap and event hooks are adapted to a Fabric client entrypoint and Mixins.
+- Key bindings are registered through the Minecraft 1.8.9 key-binding array.
+- Mapping-sensitive reflection for right-click and block-use detection has been removed. Block-use eligibility is determined by the JVM method signature, not MCP/SRG method names.
+- The original four-host server policy is preserved. The protection Mixin implements the readiness marker and checks `GuiConnecting.connect(String, int)` at method entry, before the connector thread is started. A rejected connection is replaced with the normal disconnected screen. If the required Mixin fails to apply, the mod remains fail-closed and disables its features.
 
-## Preserved project elements
+## Release validation
 
-- Original Forge 1.8.9 movement, placement, aiming and finish logic.
-- Original `SpeedTellyScreen`, `OffsetScreen`, `OffsetEditor` and preset UI.
-- GPL-3.0-only licensing, original notices and attribution.
-- The original four-host server policy and its fail-closed integrity check.
+GitHub Actions builds the remapped JAR and checks the required Fabric metadata and protection Mixin are present. A headless CI build cannot prove that the mod starts inside the proprietary OneClient distribution, so a first live launch on OneClient 2.14.1 is still required before describing the release as runtime-certified.
 
-## Technical adaptation
+## License and attribution
 
-- Forge mod/event bootstrap replaced with a Fabric client entrypoint and Mixin callbacks.
-- Forge `ClientRegistry` key registration replaced with vanilla 1.8.9 key array registration and `KeyBinding.resetKeyBindingArrayAndHash()`.
-- Forge `ReflectionHelper` replaced with a small named/SRG method resolver.
-- The old CoreMod constructor transformer was reimplemented as Mixin injections into both `GuiConnecting` constructors. The screen replacement is handled from `Minecraft.displayGuiScreen`, preserving the original constructor-time deny behavior.
-
-
-## Build repository note
-
-The Gradle plugin repository configuration includes both Ornithe Releases and Ornithe Snapshots. Ploceus is configured as `1.18-SNAPSHOT`; Gradle must search the snapshots repository to resolve that plugin marker.
+GPL-3.0-only. Original notices and attribution are included in the repository.
