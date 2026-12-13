@@ -41,10 +41,10 @@ final class OffsetScreen extends GuiScreen implements OffsetLayout.View {
             k.set(k.min+Math.round(Math.max(0f,Math.min(1f,(mx-x-4)/(float)(w-8)))*(k.max-k.min)));
         }
     }
-    @Override protected void mouseClicked(int mx,int my,int key) throws IOException { super.mouseClicked(mx,my,key);updateSlider(mx); }
+    @Override protected void mouseClicked(int mx,int my,int key) { super.mouseClicked(mx,my,key);updateSlider(mx); }
     @Override protected void mouseClickMove(int mx,int my,int key,long elapsed) { updateSlider(mx); }
     @Override protected void mouseReleased(int mx,int my,int key) { dragging=null;super.mouseReleased(mx,my,key); }
-    @Override protected void keyTyped(char c,int key) throws IOException {
+    @Override protected void keyTyped(char c,int key) {
         if(key==Keyboard.KEY_ESCAPE) close();
         else if (focused != null && (c == '.' || c == ',') && editor.decimalPoint(sliders.get(focused.id))) return;
         else if(focused!=null && c>='0' && c<='9') editor.typeDigit(sliders.get(focused.id),c-'0');
@@ -65,7 +65,7 @@ final class OffsetScreen extends GuiScreen implements OffsetLayout.View {
         for(GuiButton btn:buttonList) if(sliders.containsKey(btn.id)) {
             OffsetEditor.Knob k=sliders.get(btn.id);
             int px=x+4+(k.get()-k.min)*(w-8)/(k.max-k.min);
-            int py=btn.yPosition+btn.height-3;
+            int py=btn.yPosition+step-5;
             drawRect(x+4,py,x+w-4,py+1,0xff757575);drawRect(px-2,py-2,px+2,py+2,0xffffffff);
         }
     }
