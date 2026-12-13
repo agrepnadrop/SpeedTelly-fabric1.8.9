@@ -10,13 +10,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.List;
 
 @Mixin(GuiControls.class)
 abstract class ControlsMenuMixin {
     @Inject(method = "initGui()V", at = @At("TAIL"))
     private void sprintbridge$addSettingsButton(CallbackInfo ci) {
-        ((GuiScreen) (Object) this).buttonList.add(new GuiButton(1628, 3, 3, 20, 16, "ST"));
+        ((GuiScreenAccessor) (Object) this).sprintbridge$getButtonList().add(new GuiButton(1628, 3, 3, 20, 16, "ST"));
     }
 
     @Inject(method = "actionPerformed(Lnet/minecraft/client/gui/GuiButton;)V", at = @At("HEAD"), cancellable = true)
