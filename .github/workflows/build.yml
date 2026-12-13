@@ -1,4 +1,4 @@
-name: Build Speed Telly (Ornithe Gen2)
+name: Build Speed Telly (Ornithe Gen2 - MCP)
 
 on:
   workflow_dispatch:
