@@ -10,7 +10,7 @@ import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.input.Keyboard;
 
-final class SpeedTellyScreen extends GuiScreen {
+public final class SpeedTellyScreen extends GuiScreen {
     private static final ResourceLocation CIRCLE = new ResourceLocation("sprintbridge", "textures/gui/circle.png");
     private final GuiScreen parent;
     private int page, selected, left, top, wide;
