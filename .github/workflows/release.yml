@@ -29,7 +29,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ./gradlew --no-daemon clean build
+          bash ./gradlew --no-daemon clean build
 
           shopt -s nullglob
           candidates=(build/libs/*.jar)
