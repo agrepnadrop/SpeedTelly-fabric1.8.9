@@ -15,6 +15,20 @@ import net.minecraft.item.*;
 import net.minecraft.util.*;
 
 final class Legacy {
+    static java.lang.reflect.Method findMethod(Class<?> owner, Class<?>[] parameters, String... names) {
+        for (String name : names) {
+            for (Class<?> type = owner; type != null; type = type.getSuperclass()) {
+                try {
+                    java.lang.reflect.Method method = type.getDeclaredMethod(name, parameters);
+                    method.setAccessible(true);
+                    return method;
+                } catch (NoSuchMethodException ignored) {
+                    // Try the next superclass or mapping name.
+                }
+            }
+        }
+        throw new IllegalStateException("Could not find method on " + owner.getName() + ": " + Arrays.toString(names));
+    }
     static void use(Minecraft mc) {
         // Queue the vanilla Use key for Minecraft's normal input processing.
         // Calling Minecraft.rightClickMouse reflectively is not mapping-safe
