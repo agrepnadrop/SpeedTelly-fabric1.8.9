@@ -35,3 +35,6 @@ A pull-request CI build is being used to validate this mapping correction. This 
 ## License and attribution
 
 The project retains the upstream GPL-3.0-only license and original attribution notices.
+
+
+The repository build workflow is now also present on `main`, allowing GitHub Actions to validate pull requests against the MCP mapping configuration.
