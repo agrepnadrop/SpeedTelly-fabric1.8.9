@@ -10,6 +10,7 @@
     "PlayerMovementMixin",
     "EntityRendererMixin",
     "GuiScreenAccessor",
+    "GuiConnectingGuardMixin",
     "ControlsMenuMixin"
   ],
   "injectors": {
