@@ -6,6 +6,9 @@ on:
     branches:
       - main
       - chatgpt/ornithe-gen2-port
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
