@@ -2960,7 +2960,7 @@ public final class SprintBridge {
             }
         } else if (openingLedge != null) {
             // The ray and hand passed validation. This is more specific than an earlier missed ray.
-            if (client.playerController != null && client.playerController.func_181040_m()) {
+            if (client.playerController != null && client.playerController.isHittingBlock()) {
                 openingUseIssue = "Mining blocked Use";
             } else if (!runner.capabilities.allowEdit && !runner.getHeldItem().canPlaceOn(world.getBlockState(targetFace.anchor()).getBlock())) {
                 openingUseIssue = "Item lacks build permission here";
