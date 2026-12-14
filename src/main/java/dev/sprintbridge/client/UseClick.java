@@ -15,7 +15,32 @@ final class UseClick {
     private static long releaseAt;
     private static boolean bindingPulse;
     private static int pulseCode;
+    // Rolling one-second cap. This limits the module's synthetic Use events only;
+    // normal physical clicks remain entirely vanilla-controlled.
+    private static final long[] CLICK_TIMES = new long[20];
+    private static int clickHead, clickCount;
+
     static String lastBlocker() { return blocker; }
+
+    private static boolean rateSlotAvailable(long now) {
+        while (clickCount > 0 && now - CLICK_TIMES[clickHead] >= 1000000000L) {
+            clickHead = (clickHead + 1) % CLICK_TIMES.length;
+            clickCount--;
+        }
+        int limit = SpeedTellyControls.maxCps();
+        if (clickCount >= limit) {
+            blocker = "Configured assisted-click cap reached (" + limit + " CPS)";
+            return false;
+        }
+        return true;
+    }
+
+    private static void recordPress(long now) {
+        int tail = (clickHead + clickCount) % CLICK_TIMES.length;
+        CLICK_TIMES[tail] = now;
+        clickCount++;
+        blocker = null;
+    }
 
     static boolean press(Minecraft mc) {
         release(mc);
@@ -25,10 +50,15 @@ final class UseClick {
             blocker="Use binding unavailable or held";
             return false;
         }
+
+        long now = System.nanoTime();
         if (code>=0) {
+            if (!rateSlotAvailable(now)) return false;
             KeyBinding.onTick(code);
+            recordPress(now);
             return true;
         }
+
         int button=code+100;
         if (button<0 || button>=Mouse.getButtonCount() || Mouse.isButtonDown(button)) {
             blocker="Mouse binding unavailable or physically held";
@@ -36,8 +66,10 @@ final class UseClick {
         }
         boolean windows=LWJGLUtil.getPlatform()==LWJGLUtil.PLATFORM_WINDOWS && button==1;
         if (windows && WindowButton.physicallyDown()) { blocker="Physical right mouse button held"; return false; }
+        if (!rateSlotAvailable(now)) return false;
+
         // Fabric starts the 12 ms pulse before the window delivers the button event.
-        releaseAt=System.nanoTime()+12000000L;
+        releaseAt=now+12000000L;
         bindingPulse=!(windows && WindowButton.send(true));
         if (bindingPulse) {
             KeyBinding.setKeyBindState(code,true);
@@ -45,6 +77,7 @@ final class UseClick {
         }
         pulseCode=code;
         pressed=true;
+        recordPress(now);
         return true;
     }
 
