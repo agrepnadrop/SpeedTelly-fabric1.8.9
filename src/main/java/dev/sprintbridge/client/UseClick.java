@@ -42,6 +42,21 @@ final class UseClick {
         blocker = null;
     }
 
+    /** Queue the extra vanilla key edge used by the late-click path, under the same CPS ceiling. */
+    static boolean queueAdditionalPress(Minecraft mc) {
+        KeyBinding key = mc.gameSettings.keyBindUseItem;
+        int code = key.getKeyCode();
+        if (!mc.inGameHasFocus || mc.currentScreen != null || code == 0) {
+            blocker = "Use binding unavailable";
+            return false;
+        }
+        long now = System.nanoTime();
+        if (!rateSlotAvailable(now)) return false;
+        KeyBinding.onTick(code);
+        recordPress(now);
+        return true;
+    }
+
     static boolean press(Minecraft mc) {
         release(mc);
         KeyBinding key=mc.gameSettings.keyBindUseItem;
