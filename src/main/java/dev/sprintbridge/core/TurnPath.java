@@ -5,8 +5,17 @@ public final class TurnPath {
     public static final int SAMPLES_PER_TICK = 400;
     /** Seven deliberately distinct time-curves used only by the local singleplayer camera assist. */
     public static final int TURN_STYLE_COUNT = 7;
-    private static final double[] TURN_STYLE_START = {
-        1.0 / 3.0, .015, .06, .15, .50, .85, .94, .985
+    // Monotone cubic-Bezier controls. Every profile keeps a healthy minimum
+    // time progression; none can nearly stop the camera mid-turn.
+    private static final double[][] TURN_STYLE_CONTROLS = {
+        {.333, .667},
+        {.22, .58},
+        {.28, .74},
+        {.34, .66},
+        {.40, .78},
+        {.46, .68},
+        {.32, .60},
+        {.50, .76}
     };
     private long start;
     private int length;
@@ -192,10 +201,11 @@ public final class TurnPath {
     private double styleTime(double t) {
         if (turnStyle == 0 || t <= 0 || t >= 1) return t;
         double left = 1 - t;
-        double first = TURN_STYLE_START[turnStyle];
-        double second = 1 - first;
-        // A symmetric cubic keeps the rebound split at exactly t=.5 while
-        // producing strong ease-in, ease-out, S-curve and mid-pause profiles.
+        double first = TURN_STYLE_CONTROLS[turnStyle][0];
+        double second = TURN_STYLE_CONTROLS[turnStyle][1];
+        // Ordered control points make the mapping strictly increasing.
+        // The varied start/end tangents create different smooth accents,
+        // without the near-zero middle speed of the previous profiles.
         return 3 * left * left * t * first
                 + 3 * left * t * t * second
                 + t * t * t;
