@@ -22,7 +22,7 @@ public final class SpeedTellyFabric implements ClientModInitializer {
         if (initialized) return;
         SprintBridge.init();
         initialized = true;
-        LOGGER.info("Speed Telly 1.7.14 initialized for Minecraft 1.8.9 / Fabric.");
+        LOGGER.info("Speed Telly 1.7.15 initialized for Minecraft 1.8.9 / Fabric.");
     }
 
     public static boolean isInitialized() {

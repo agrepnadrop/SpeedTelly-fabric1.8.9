@@ -15,7 +15,6 @@ public final class SpeedTellyScreen extends GuiScreen {
     private final GuiScreen parent;
     private int page, selected, left, top, wide;
     private boolean dragging;
-    private int tuningSlider = -1;
     private GuiTextField field;
     private PresetBook presets;
     private String status = "";
@@ -31,7 +30,6 @@ public final class SpeedTellyScreen extends GuiScreen {
         int half = (wide - 4) / 2;
         field = null;
         dragging = false;
-        tuningSlider = -1;
         if (page == 0) {
             button(0, 0, 46, half, "");
             button(1, half + 4, 46, half, "");
@@ -129,7 +127,6 @@ public final class SpeedTellyScreen extends GuiScreen {
     @Override protected void mouseClicked(int x, int y, int key) {
         if (field != null) field.mouseClicked(x, y, key);
         if (page == 4 && key == 0 && y >= top + 124 && y <= top + 139) {
-            tuningSlider = 1;
             dragging = true;
             dragTuning(x);
         } else {
@@ -146,7 +143,6 @@ public final class SpeedTellyScreen extends GuiScreen {
     @Override protected void mouseReleased(int x, int y, int key) {
         if (page == 4 && dragging) SpeedTellyControls.save();
         dragging = false;
-        tuningSlider = -1;
         super.mouseReleased(x, y, key);
     }
     @Override protected void keyTyped(char ch, int key) {
