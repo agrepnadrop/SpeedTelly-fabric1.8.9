@@ -17,7 +17,7 @@ final class UseClick {
     private static int pulseCode;
     // Rolling one-second cap. This limits the module's synthetic Use events only;
     // normal physical clicks remain entirely vanilla-controlled.
-    private static final long[] CLICK_TIMES = new long[20];
+    private static final long[] CLICK_TIMES = new long[30];
     private static int clickHead, clickCount;
 
     static String lastBlocker() { return blocker; }
