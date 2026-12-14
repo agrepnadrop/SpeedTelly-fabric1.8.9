@@ -15,6 +15,7 @@ public final class SpeedTellyScreen extends GuiScreen {
     private final GuiScreen parent;
     private int page, selected, left, top, wide;
     private boolean dragging;
+    private int tuningSlider = -1;
     private GuiTextField field;
     private PresetBook presets;
     private String status = "";
@@ -30,6 +31,7 @@ public final class SpeedTellyScreen extends GuiScreen {
         int half = (wide - 4) / 2;
         field = null;
         dragging = false;
+        tuningSlider = -1;
         if (page == 0) {
             button(0, 0, 46, half, "");
             button(1, half + 4, 46, half, "");
@@ -38,8 +40,10 @@ public final class SpeedTellyScreen extends GuiScreen {
             field = new GuiTextField(0, fontRendererObj, left + wide - 40, top + 118, 38, 16);
             field.setMaxStringLength(3);
             field.setText(Integer.toString(SprintBridge.settings().turnWhilePlacing()));
-            button(4, 0, 145, half, "Presets");
-            button(5, half + 4, 145, half, "Credits");
+            int third = (wide - 8) / 3;
+            button(4, 0, 145, third, "Presets");
+            button(12, third + 4, 145, third, "Camera & CPS");
+            button(5, 2 * (third + 4), 145, wide - 2 * (third + 4), "Credits");
         } else if (page == 1) {
             try {
                 presets = new PresetBook(new File(mc.mcDataDir, "config/speed-telly-presets.json").toPath());
@@ -51,6 +55,9 @@ public final class SpeedTellyScreen extends GuiScreen {
             button(8, 0, 102, half, "Save current");
             button(9, half + 4, 102, half, "Rename selected");
             button(10, 0, 125, wide, "Apply selected");
+        } else if (page == 4) {
+            button(13, 0, 49, wide, SpeedTellyControls.manualMouseTakeover()
+                    ? "Manual mouse takeover: ON" : "Manual mouse takeover: OFF");
         }
         button(11, 0, 172, wide, page == 0 ? "Done" : "Back");
     }
@@ -71,7 +78,15 @@ public final class SpeedTellyScreen extends GuiScreen {
             case 1: mc.displayGuiScreen(new OffsetScreen(this)); break;
             case 2: SprintBridge.toggleBlockStacks(); break;
             case 3: SprintBridge.queueMiss(); break;
-            case 4: case 5: page = b.id == 4 ? 1 : 2; status = ""; initGui(); break;
+            case 4: case 5: case 12:
+                page = b.id == 4 ? 1 : b.id == 12 ? 4 : 2;
+                status = "";
+                initGui();
+                break;
+            case 13:
+                SpeedTellyControls.toggleManualMouseTakeover();
+                initGui();
+                break;
             case 6: case 7: selected += b.id == 6 ? -1 : 1; break;
             case 8: case 9: case 10:
                 if (presets == null) break;
@@ -100,17 +115,37 @@ public final class SpeedTellyScreen extends GuiScreen {
         field.setText(Integer.toString(amount));
     }
 
+    private void dragTuning(int x) {
+        int value = Legacy.clamp(Math.round((x - left - 5) * 100f / (wide - 10)), 0, 100);
+        if (tuningSlider == 0) SpeedTellyControls.setTurnCurve(value);
+        else if (tuningSlider == 1) SpeedTellyControls.setMaxCps(1 + Math.round(value * 19f / 100f));
+    }
+
     @Override protected void mouseClicked(int x, int y, int key) {
         if (field != null) field.mouseClicked(x, y, key);
-        dragging = page == 0 && key == 0 && x >= left && x < left + wide - 46 && y >= top + 114 && y <= top + 138;
-        if (dragging) drag(x);
-        else super.mouseClicked(x, y, key);
+        if (page == 4 && key == 0 && y >= top + 86 && y <= top + 101) {
+            tuningSlider = 0;
+            dragging = true;
+            dragTuning(x);
+        } else if (page == 4 && key == 0 && y >= top + 124 && y <= top + 139) {
+            tuningSlider = 1;
+            dragging = true;
+            dragTuning(x);
+        } else {
+            dragging = page == 0 && key == 0 && x >= left && x < left + wide - 46 && y >= top + 114 && y <= top + 138;
+            if (dragging) drag(x);
+            else super.mouseClicked(x, y, key);
+        }
     }
     @Override protected void mouseClickMove(int x, int y, int key, long elapsed) {
-        if (dragging) drag(x);
+        if (!dragging) return;
+        if (page == 0) drag(x);
+        else if (page == 4) dragTuning(x);
     }
     @Override protected void mouseReleased(int x, int y, int key) {
+        if (page == 4 && dragging) SpeedTellyControls.save();
         dragging = false;
+        tuningSlider = -1;
         super.mouseReleased(x, y, key);
     }
     @Override protected void keyTyped(char ch, int key) {
@@ -151,7 +186,9 @@ public final class SpeedTellyScreen extends GuiScreen {
         roundedPanel(left - 8, top - 4, wide + 16, 202, 9, 244);
         roundedPanel(left - 7, top - 3, wide + 14, 200, 8, 8);
         if (page == 0 && CreditArtwork.available()) CreditArtwork.draw(width / 2, top + 1, 86, 0, 444, 84);
-        else drawCenteredString(fontRendererObj, page == 0 ? "By DanielAtias" : page == 1 ? "Presets" : "Credits", width / 2, top + 4, 0xffffff);
+        else drawCenteredString(fontRendererObj, page == 0 ? "By DanielAtias"
+                : page == 1 ? "Presets" : page == 4 ? "Camera & CPS" : "Credits",
+                width / 2, top + 4, 0xffffff);
         if (page == 0) {
             SprintBridge.Settings s = SprintBridge.settings();
             buttonList.get(0).displayString = "Place turn: " + (s.turnRight() ? "Right" : "Left");
@@ -171,6 +208,20 @@ public final class SpeedTellyScreen extends GuiScreen {
             String name = selectedName();
             drawCenteredString(fontRendererObj, name == null ? "No saved presets" : name, width / 2, top + 30, 0xffffff);
             drawCenteredString(fontRendererObj, status, width / 2, top + 151, 0xffcccc);
+        } else if (page == 4) {
+            drawString(fontRendererObj, "Turn curve: " + SpeedTellyControls.turnCurve() + "  (50 = neutral)",
+                    left + 4, top + 74, 0xffffff);
+            int curveX = left + 5 + (wide - 10) * SpeedTellyControls.turnCurve() / 100;
+            drawRect(left + 5, top + 94, left + wide - 5, top + 95, 0xff757575);
+            drawRect(curveX - 2, top + 91, curveX + 3, top + 98, 0xffeeeeee);
+            drawString(fontRendererObj, "Assisted CPS cap: " + SpeedTellyControls.maxCps(),
+                    left + 4, top + 111, 0xffffff);
+            int cpsPercent = (SpeedTellyControls.maxCps() - 1) * 100 / 19;
+            int cpsX = left + 5 + (wide - 10) * cpsPercent / 100;
+            drawRect(left + 5, top + 132, left + wide - 5, top + 133, 0xff757575);
+            drawRect(cpsX - 2, top + 129, cpsX + 3, top + 136, 0xffeeeeee);
+            drawCenteredString(fontRendererObj, "Mouse movement hands control back to you",
+                    width / 2, top + 151, 0xffcccccc);
         } else if (page == 3 && CreditArtwork.available()) {
             int w = Math.min(wide, 300);
             CreditArtwork.draw(width/2,top+22,w,84,720,158);
