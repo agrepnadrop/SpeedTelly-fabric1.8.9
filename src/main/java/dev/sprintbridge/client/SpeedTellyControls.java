@@ -33,7 +33,7 @@ final class SpeedTellyControls {
         Properties values = new Properties();
         try (InputStream input = Files.newInputStream(file)) {
             values.load(input);
-            maxCps = clamp(parseInt(values.getProperty("maxCps"), DEFAULT_MAX_CPS), 1, 20);
+            maxCps = clamp(parseInt(values.getProperty("maxCps"), DEFAULT_MAX_CPS), 1, 30);
             manualMouseTakeover = Boolean.parseBoolean(values.getProperty("manualMouseTakeover", "false"));
             randomSingleplayerTurns = Boolean.parseBoolean(values.getProperty("randomSingleplayerTurns", "true"));
         } catch (IOException | SecurityException ex) {
@@ -44,7 +44,7 @@ final class SpeedTellyControls {
     static int maxCps() { return maxCps; }
 
     static void setMaxCps(int value) {
-        maxCps = clamp(value, 1, 20);
+        maxCps = clamp(value, 1, 30);
     }
 
     static boolean manualMouseTakeover() { return manualMouseTakeover; }
