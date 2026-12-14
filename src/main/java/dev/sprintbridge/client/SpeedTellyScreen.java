@@ -121,7 +121,7 @@ public final class SpeedTellyScreen extends GuiScreen {
 
     private void dragTuning(int x) {
         int value = Legacy.clamp(Math.round((x - left - 5) * 100f / (wide - 10)), 0, 100);
-        SpeedTellyControls.setMaxCps(1 + Math.round(value * 19f / 100f));
+        SpeedTellyControls.setMaxCps(1 + Math.round(value * 29f / 100f));
     }
 
     @Override protected void mouseClicked(int x, int y, int key) {
@@ -208,7 +208,7 @@ public final class SpeedTellyScreen extends GuiScreen {
         } else if (page == 4) {
             drawString(fontRendererObj, "Assisted CPS cap: " + SpeedTellyControls.maxCps(),
                     left + 4, top + 111, 0xffffff);
-            int cpsPercent = (SpeedTellyControls.maxCps() - 1) * 100 / 19;
+            int cpsPercent = (SpeedTellyControls.maxCps() - 1) * 100 / 29;
             int cpsX = left + 5 + (wide - 10) * cpsPercent / 100;
             drawRect(left + 5, top + 132, left + wide - 5, top + 133, 0xff757575);
             drawRect(cpsX - 2, top + 129, cpsX + 3, top + 136, 0xffeeeeee);
