@@ -1,6 +1,6 @@
 # Speed Telly — Fabric / Ornithe Gen 2 for Minecraft 1.8.9
 
-Speed Telly 1.7.15 is a Fabric-side port targeting the Minecraft 1.8.9 runtime used by OneClient 2.14.1. The build targets Fabric Loader 0.20.1, Calamus Intermediary Gen 2, OSL 0.27.0, Mixin 0.8.7 and Java 25.
+Speed Telly 1.7.16 is a Fabric-side port targeting the Minecraft 1.8.9 runtime used by OneClient 2.14.1. The build targets Fabric Loader 0.20.1, Calamus Intermediary Gen 2, OSL 0.27.0, Mixin 0.8.7 and Java 25.
 
 ## Build
 
@@ -32,7 +32,7 @@ Copy the remapped `.jar` into the OneClient 1.8.9 instance's `mods` folder. Remo
 - Mapping-sensitive reflection for right-click and block-use detection has been removed. Block-use eligibility is determined by the JVM method signature, not MCP/SRG method names.
 - The original four-host server policy is preserved. The protection Mixin checks `GuiConnecting.connect(String, int)` before the connector thread starts. A rejected connection is replaced by the normal disconnected screen. If the required Mixin fails to apply, the mod remains fail-closed and disables its features.
 - The **Camera & CPS** page includes **Singleplayer turn styles**. When enabled (default), one of seven preset easing variations is selected once at the start of each jump in an integrated singleplayer world. The selected style is reused by both camera interpolation and movement prediction. It is not recalculated per frame and is disabled on multiplayer servers.
-- The assisted-click CPS control is a fixed rolling one-second ceiling from 1 to 20 CPS (default 20). It does not randomize click timing; physical clicks are unchanged.
+- The assisted-click CPS control is a fixed rolling one-second ceiling from 1 to 30 CPS (default 20). It does not randomize click timing; physical clicks are unchanged.
 - Optional **Manual mouse takeover** lets a mouse movement cancel the current assisted segment and return camera and movement control to the player. It is off by default.
 - These settings are stored separately in `config/speed-telly-controls.properties`, leaving saved movement presets untouched.
 
