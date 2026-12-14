@@ -58,6 +58,8 @@ public final class SpeedTellyScreen extends GuiScreen {
         } else if (page == 4) {
             button(13, 0, 49, wide, SpeedTellyControls.manualMouseTakeover()
                     ? "Manual mouse takeover: ON" : "Manual mouse takeover: OFF");
+            button(14, 0, 73, wide, SpeedTellyControls.randomSingleplayerTurns()
+                    ? "Singleplayer turn styles: ON" : "Singleplayer turn styles: OFF");
         }
         button(11, 0, 172, wide, page == 0 ? "Done" : "Back");
     }
@@ -85,6 +87,10 @@ public final class SpeedTellyScreen extends GuiScreen {
                 break;
             case 13:
                 SpeedTellyControls.toggleManualMouseTakeover();
+                initGui();
+                break;
+            case 14:
+                SpeedTellyControls.toggleRandomSingleplayerTurns();
                 initGui();
                 break;
             case 6: case 7: selected += b.id == 6 ? -1 : 1; break;
@@ -117,17 +123,12 @@ public final class SpeedTellyScreen extends GuiScreen {
 
     private void dragTuning(int x) {
         int value = Legacy.clamp(Math.round((x - left - 5) * 100f / (wide - 10)), 0, 100);
-        if (tuningSlider == 0) SpeedTellyControls.setTurnCurve(value);
-        else if (tuningSlider == 1) SpeedTellyControls.setMaxCps(1 + Math.round(value * 19f / 100f));
+        SpeedTellyControls.setMaxCps(1 + Math.round(value * 19f / 100f));
     }
 
     @Override protected void mouseClicked(int x, int y, int key) {
         if (field != null) field.mouseClicked(x, y, key);
-        if (page == 4 && key == 0 && y >= top + 86 && y <= top + 101) {
-            tuningSlider = 0;
-            dragging = true;
-            dragTuning(x);
-        } else if (page == 4 && key == 0 && y >= top + 124 && y <= top + 139) {
+        if (page == 4 && key == 0 && y >= top + 124 && y <= top + 139) {
             tuningSlider = 1;
             dragging = true;
             dragTuning(x);
@@ -209,18 +210,13 @@ public final class SpeedTellyScreen extends GuiScreen {
             drawCenteredString(fontRendererObj, name == null ? "No saved presets" : name, width / 2, top + 30, 0xffffff);
             drawCenteredString(fontRendererObj, status, width / 2, top + 151, 0xffcccc);
         } else if (page == 4) {
-            drawString(fontRendererObj, "Turn curve: " + SpeedTellyControls.turnCurve() + "  (50 = neutral)",
-                    left + 4, top + 74, 0xffffff);
-            int curveX = left + 5 + (wide - 10) * SpeedTellyControls.turnCurve() / 100;
-            drawRect(left + 5, top + 94, left + wide - 5, top + 95, 0xff757575);
-            drawRect(curveX - 2, top + 91, curveX + 3, top + 98, 0xffeeeeee);
             drawString(fontRendererObj, "Assisted CPS cap: " + SpeedTellyControls.maxCps(),
                     left + 4, top + 111, 0xffffff);
             int cpsPercent = (SpeedTellyControls.maxCps() - 1) * 100 / 19;
             int cpsX = left + 5 + (wide - 10) * cpsPercent / 100;
             drawRect(left + 5, top + 132, left + wide - 5, top + 133, 0xff757575);
             drawRect(cpsX - 2, top + 129, cpsX + 3, top + 136, 0xffeeeeee);
-            drawCenteredString(fontRendererObj, "Mouse movement hands control back to you",
+            drawCenteredString(fontRendererObj, "Turn styles vary only in singleplayer",
                     width / 2, top + 151, 0xffcccccc);
         } else if (page == 3 && CreditArtwork.available()) {
             int w = Math.min(wide, 300);
