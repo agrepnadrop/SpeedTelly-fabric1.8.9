@@ -3,7 +3,7 @@ name: Publish Speed Telly Fabric/Ornithe Gen2 release
 on:
   push:
     branches:
-      - "release/v1.7.15-ornithe-gen2"
+      - "release/v1.7.16-ornithe-gen2"
 
 permissions:
   contents: write
@@ -67,9 +67,9 @@ jobs:
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.7.15-ornithe-gen2
+          tag_name: v1.7.16-ornithe-gen2
           target_commitish: ${{ github.sha }}
-          name: Speed Telly 1.7.15 — Fabric / Ornithe Gen 2 (Minecraft 1.8.9)
+          name: Speed Telly 1.7.16 — Fabric / Ornithe Gen 2 (Minecraft 1.8.9)
           draft: false
           prerelease: true
           files: |
@@ -78,11 +78,11 @@ jobs:
           body: |
             Fabric / Ornithe Gen 2 port targeting Minecraft 1.8.9 and OneClient 2.14.1.
 
-            New in 1.7.15:
+            New in 1.7.16:
             - Removed the Turn Curve slider.
             - Added seven lightweight preset turn-easing styles, chosen once per jump in integrated singleplayer only. The selected style is shared with movement prediction; no per-frame random generation is used.
             - Multiplayer turns retain the existing profile and timing.
-            - Existing assisted-click ceiling and manual mouse takeover remain available.
+            - Assisted-click ceiling can now be configured from 1 to 30 CPS (default 20); the rolling limiter stores all 30 permitted events. Manual mouse takeover remains available.
 
             The release job performs a clean Java 25 Gradle build and verifies that the remapped runtime JAR contains its Fabric metadata, Mixin configuration, functional pre-connection server guard and control-settings class.
 
