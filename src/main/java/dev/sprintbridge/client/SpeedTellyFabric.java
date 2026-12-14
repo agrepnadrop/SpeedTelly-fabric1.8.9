@@ -87,8 +87,17 @@ public final class SpeedTellyFabric implements ClientModInitializer {
         public void mouseXYChange() {
             original.mouseXYChange();
             boolean held = SprintBridge.controlsLook();
-            deltaX = held ? 0 : original.deltaX;
-            deltaY = held ? 0 : original.deltaY;
+            if (held && SpeedTellyControls.manualMouseTakeover()
+                    && (original.deltaX != 0 || original.deltaY != 0)) {
+                // A deliberate mouse movement opts out of this automated segment.
+                // Preserve the physical delta after the assist has released its movement state.
+                SprintBridge.manualMouseOverride();
+                deltaX = original.deltaX;
+                deltaY = original.deltaY;
+            } else {
+                deltaX = held ? 0 : original.deltaX;
+                deltaY = held ? 0 : original.deltaY;
+            }
         }
 
         @Override
