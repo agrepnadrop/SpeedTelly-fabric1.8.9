@@ -976,6 +976,7 @@ public final class SprintBridge {
             }
             int approachTicks = followLane && laneAngle > 15 ? 3 : 5;
             sweep.begin(sample, STEP * approachTicks, runner.rotationYaw, runner.rotationPitch, approachYaw, startPitch);
+            sweep.setTurnStyle(singleplayerTurnStyle);
             sweep.useEvenSpeed(.45);
             if (upcoming != null && support(runner).filter(upcoming.ledge()::equals).isPresent()
                     && OpeningLedge.partial(world, runner, upcoming.ledge())) {
@@ -1635,6 +1636,7 @@ public final class SprintBridge {
             float current = runner.rotationYaw, target = near(current, heading);
             if (Math.abs(target - current) > .01f) {
                 sweep.begin(sample, 2 * STEP, current, runner.rotationPitch, target, runner.rotationPitch);
+                sweep.setTurnStyle(singleplayerTurnStyle);
             }
         }
     }
@@ -2132,6 +2134,7 @@ public final class SprintBridge {
                     beginTurnKeys(true);
                     sweep.begin(sample, turnDuration, runner.rotationYaw, runner.rotationPitch,
                             directedYaw(speedYaw, -returnSign), classicPitch, 0, placementPeak, 0);
+                    sweep.setTurnStyle(singleplayerTurnStyle);
                     sweep.useEvenSpeed();
                     facingBack = true;
                     returning = false;
@@ -2594,6 +2597,7 @@ public final class SprintBridge {
         flatTurnEnd = sample + duration;
         if (!facingBack || returning) beginTurnKeys(true);
         sweep.begin(sample, duration, runner.rotationYaw, runner.rotationPitch, directedYaw(yaw, -returnSign), pitch);
+        sweep.setTurnStyle(singleplayerTurnStyle);
         facingBack = true;
         returning = false;
     }
