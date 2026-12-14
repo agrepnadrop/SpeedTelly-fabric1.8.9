@@ -16,6 +16,6 @@ Original Speed/Flat movement and placement planning, the current server-join pro
 
 ## Validation
 
-GitHub Actions completed a clean Java 25 Gradle build, produced the remapped runtime JAR, and verified the Fabric metadata, Mixin configuration, functional server guard and new controls class. The generated refmap includes the Gen 2 mapping for `GuiConnecting.connect(String, int)`.
+GitHub Actions completed a clean Java 25 Gradle build, produced the remapped runtime JAR, and verified the Fabric metadata, Mixin configuration, functional server guard and new controls class. The assisted late-click follow-up also passes through the same rolling CPS ceiling. The generated refmap includes the Gen 2 mapping for `GuiConnecting.connect(String, int)`.
 
 **Runtime caveat:** the build has not been launched inside the proprietary OneClient distribution from CI. This remains a prerelease pending a live OneClient 2.14.1 startup and in-game smoke test.
