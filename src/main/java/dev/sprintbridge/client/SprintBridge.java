@@ -2546,7 +2546,7 @@ public final class SprintBridge {
                 pitch, 0, placementPeak, 0);
         AimRandom random = AimRandom.current();
         sweep.usePlacementStroke(speedStrokeMix, centeredClassic && !classicAfterFlat);
-        sweep.setRhythm(tunedTurnRhythm(SPEED_RHYTHM, 2 * strokeLean - 1));
+        tuneTurnPath(sweep, SPEED_RHYTHM, 2 * strokeLean - 1);
         sweep.setTimeBias(entryTimeBias(!earlyClassicAfterFlat));
         if (fromRebound) sweep.roundReversal(incomingRate, remainingYaw);
         else sweep.carryYawRate(incomingRate);
