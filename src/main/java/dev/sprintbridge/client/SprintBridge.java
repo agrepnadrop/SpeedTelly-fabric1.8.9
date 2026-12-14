@@ -208,6 +208,15 @@ public final class SprintBridge {
         return FINISH.looking() || held() && (sweep.active() || CYCLE.backward() || pitchArc.active() && (opener || openingLedge != null));
     }
 
+    /** Hand camera and movement control back to the player after an explicit mouse takeover. */
+    public static void manualMouseOverride() {
+        Minecraft client = Minecraft.getMinecraft();
+        if (runner == null || runner != client.thePlayer) return;
+        UseClick.release(client);
+        clear();
+        waitForRelease = activate != null && activate.isKeyDown();
+    }
+
     public static void frameLook(Minecraft client, float partialTicks) {
         UseClick.update(client);
         if (finishValid(client)) {
@@ -598,6 +607,7 @@ public final class SprintBridge {
 
     static KeyBinding classicStyle;
     static void init() {
+        SpeedTellyControls.load();
         activate = bind("hold", org.lwjgl.input.Keyboard.KEY_B);
         unbraked = bind("unbraked", org.lwjgl.input.Keyboard.KEY_V);
         flats = bind("flat", org.lwjgl.input.Keyboard.KEY_N);
@@ -661,6 +671,13 @@ public final class SprintBridge {
     private static OffsetProfile offsets = new OffsetProfile();
     private static Group segmentGroup = Group.SPEED;
     private static double offset(OffsetProfile.Axis axis) { return offsets.delta(segmentGroup, axis); }
+
+    /** Modify only the interior turn timing; the path's endpoints and contact deadlines stay fixed. */
+    private static double tunedTurnRhythm(OffsetProfile.Axis axis, double direction) {
+        double base = offset(axis) * direction;
+        double adjustment = SpeedTellyControls.turnCurveOffset() * (direction < 0 ? -1 : 1);
+        return Legacy.clamp(base + adjustment, -.10, .10);
+    }
 
     static OffsetProfile currentOffsets() {
         OffsetProfile p = offsets.copy();
@@ -1511,7 +1528,7 @@ public final class SprintBridge {
         if (opening) sweep.useSweepSpeed(placementPeak + .23);
         else if (flatJump) sweep.useSweepSpeed(placementPeak);
         else if (!flatJump) sweep.useEvenSpeed();
-        sweep.setRhythm(offset(flatJump ? FLAT_RHYTHM : SPEED_RHYTHM) * (2 * strokeLean - 1));
+        sweep.setRhythm(tunedTurnRhythm(flatJump ? FLAT_RHYTHM : SPEED_RHYTHM, 2 * strokeLean - 1));
         facingBack = true;
         returning = false;
     }
@@ -1859,7 +1876,7 @@ public final class SprintBridge {
             else if (!flatJump) sweep.useEvenSpeed(.36);
         }
         flatLine = null;
-        sweep.setRhythm(offset(flatJump ? FLAT_RHYTHM : SPEED_RHYTHM) * (1 - 2 * strokeLean));
+        sweep.setRhythm(tunedTurnRhythm(flatJump ? FLAT_RHYTHM : SPEED_RHYTHM, 1 - 2 * strokeLean));
         returning = true;
         facingBack = false;
     }
@@ -2475,7 +2492,7 @@ public final class SprintBridge {
         int leadIn = postFlatLeadIn(waitTicks > 0);
         path.begin(start + leadIn, ENTRY_TICKS * STEP - leadIn, initialYaw, 0, end, 0);
         path.usePlacementStroke(speedStrokeMix, centeredClassic && !classicAfterFlat);
-        path.setRhythm(offset(SPEED_RHYTHM) * (2 * strokeLean - 1));
+        path.setRhythm(tunedTurnRhythm(SPEED_RHYTHM, 2 * strokeLean - 1));
         path.setTimeBias(entryTimeBias(waitTicks > 0));
         if (returning && tightRebound && sweep.active()) {
             long handoff = tickSample + start;
@@ -2517,7 +2534,7 @@ public final class SprintBridge {
                 pitch, 0, placementPeak, 0);
         AimRandom random = AimRandom.current();
         sweep.usePlacementStroke(speedStrokeMix, centeredClassic && !classicAfterFlat);
-        sweep.setRhythm(offset(SPEED_RHYTHM) * (2 * strokeLean - 1));
+        sweep.setRhythm(tunedTurnRhythm(SPEED_RHYTHM, 2 * strokeLean - 1));
         sweep.setTimeBias(entryTimeBias(!earlyClassicAfterFlat));
         if (fromRebound) sweep.roundReversal(incomingRate, remainingYaw);
         else sweep.carryYawRate(incomingRate);
