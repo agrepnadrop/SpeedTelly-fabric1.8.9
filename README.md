@@ -1,6 +1,6 @@
 # Speed Telly — Fabric / Ornithe Gen 2 for Minecraft 1.8.9
 
-A Fabric-side port of Speed Telly 1.7.13 targeting the Minecraft 1.8.9 runtime used by OneClient 2.14.1. The build targets Fabric Loader 0.20.1, Calamus Intermediary Gen 2, OSL 0.27.0, Mixin 0.8.7 and Java 25.
+Speed Telly 1.7.14 is a Fabric-side port targeting the Minecraft 1.8.9 runtime used by OneClient 2.14.1. The build targets Fabric Loader 0.20.1, Calamus Intermediary Gen 2, OSL 0.27.0, Mixin 0.8.7 and Java 25.
 
 ## Build
 
@@ -24,17 +24,23 @@ Install the remapped runtime JAR from `build/libs/`. Do not install the sources 
 
 Copy the remapped `.jar` into the OneClient 1.8.9 instance's `mods` folder. Remove older Speed Telly builds first, then fully restart OneClient.
 
-## Port details
+## Port and control settings
 
 - Original movement, placement, aiming, finish logic and configuration screens are retained.
 - Forge bootstrap and event hooks are adapted to a Fabric client entrypoint and Mixins.
 - Key bindings are registered through the Minecraft 1.8.9 key-binding array.
 - Mapping-sensitive reflection for right-click and block-use detection has been removed. Block-use eligibility is determined by the JVM method signature, not MCP/SRG method names.
-- The original four-host server policy is preserved. The protection Mixin implements the readiness marker and checks `GuiConnecting.connect(String, int)` at method entry, before the connector thread is started. A rejected connection is replaced with the normal disconnected screen. If the required Mixin fails to apply, the mod remains fail-closed and disables its features.
+- The original four-host server policy is preserved. The protection Mixin checks `GuiConnecting.connect(String, int)` before the connector thread starts. A rejected connection is replaced with the normal disconnected screen. If the required Mixin fails to apply, the mod remains fail-closed and disables its features.
+- The **Camera & CPS** page adds a deterministic Turn Curve adjustment. It changes the interior timing of the existing turn path without changing its destination angle or scheduled contact deadline. The default value of 50 is neutral.
+- The assisted-click CPS control is a fixed rolling one-second ceiling from 1 to 20 CPS (default 20). It does not randomize click timing; physical clicks are unchanged.
+- Optional **Manual mouse takeover** lets a mouse movement cancel the current assisted segment and return camera and movement control to the player. It is off by default.
+- These settings are stored separately in `config/speed-telly-controls.properties`, leaving saved movement presets untouched.
+
+Open the Speed Telly screen with the existing menu key, then select **Camera & CPS**.
 
 ## Release validation
 
-GitHub Actions builds the remapped JAR and checks the required Fabric metadata and protection Mixin are present. A headless CI build cannot prove that the mod starts inside the proprietary OneClient distribution, so a first live launch on OneClient 2.14.1 is still required before describing the release as runtime-certified.
+GitHub Actions performs a clean Java 25 build, remaps the runtime JAR and checks required Fabric metadata, Mixin configuration, the connection guard and the new control settings class. A headless CI build cannot prove that the mod starts inside the proprietary OneClient distribution, so a live launch and in-game smoke test on OneClient 2.14.1 is still required before describing the release as runtime-certified.
 
 ## License and attribution
 
