@@ -3,6 +3,11 @@ package dev.sprintbridge.core;
 /** Integrated angular speed, indexed in 125-microsecond samples at the normal game tick rate. */
 public final class TurnPath {
     public static final int SAMPLES_PER_TICK = 400;
+    /** Seven deliberately distinct time-curves used only by the local singleplayer camera assist. */
+    public static final int TURN_STYLE_COUNT = 7;
+    private static final double[] TURN_STYLE_START = {
+        1.0 / 3.0, .015, .06, .15, .50, .85, .94, .985
+    };
     private long start;
     private int length;
     private double peakTime = 0.65, entrySpeed, pitchBow;
@@ -32,6 +37,7 @@ public final class TurnPath {
     private final double[] controls = new double[13];
     private final double[] work = new double[13];
     private boolean sampledStroke, reboundStroke;
+    private int turnStyle;
     private double jumpFraction, sourceSlope, carriedYawRate, timeBias;
     private double placementCruise, placementRamp;
     private double accelerationSpan, brakingSpan, reversalSpan, sourceAcceleration;
@@ -43,6 +49,7 @@ public final class TurnPath {
     public void begin(long sample, int duration, float fromYaw, float fromPitch, float toYaw, float toPitch,
                       double incomingYawSpeed, double peakTime, double pitchBow) {
         rhythm = 0;
+        turnStyle = 0;
         openingPitchArc = 0;
         openingReturn = false;
         pitchCrestTime = 0;
@@ -104,7 +111,7 @@ public final class TurnPath {
 
     private double openingProgress(long sample) {
         double t = Math.max(0, Math.min(1, (sample - start - openingLead) / (double)(length - openingLead)));
-        t = strokeTime(t);
+        t = strokeTime(styleTime(t));
         return sweepSpeed ? sweepProgress(t) : t*t*t*(10 + t*(6*t - 15));
     }
 
@@ -177,6 +184,23 @@ public final class TurnPath {
 
     // Preserve the first two derivatives at contact. Split at the rebound impulse
     // so the heading at the jump is also independent of this timing adjustment.
+    /** Select one curve at path creation; style 0 is the unchanged multiplayer/default curve. */
+    public void setTurnStyle(int style) {
+        turnStyle = Math.max(0, Math.min(TURN_STYLE_COUNT, style));
+    }
+
+    private double styleTime(double t) {
+        if (turnStyle == 0 || t <= 0 || t >= 1) return t;
+        double left = 1 - t;
+        double first = TURN_STYLE_START[turnStyle];
+        double second = 1 - first;
+        // A symmetric cubic keeps the rebound split at exactly t=.5 while
+        // producing strong ease-in, ease-out, S-curve and mid-pause profiles.
+        return 3 * left * left * t * first
+                + 3 * left * t * t * second
+                + t * t * t;
+    }
+
     private double strokeTime(double t) {
         if (rhythm == 0 || t <= 0 || t >= 1) return t;
         double u = reboundStroke ? (t < .5 ? 2 * t : 2 * t - 1) : t;
@@ -369,7 +393,7 @@ public final class TurnPath {
 
     public double progress(long sample) {
         double t = Math.max(0, Math.min(1, (sample - start) / (double) length));
-        t = strokeTime(t);
+        t = strokeTime(styleTime(t));
         if (reboundStroke) {
             double tail = 1 - jumpFraction, atImpulse = 2.1 * tail;
             return t <= .5 ? beforeImpulse(2*t, atImpulse)
