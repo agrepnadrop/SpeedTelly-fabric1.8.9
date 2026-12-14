@@ -3,7 +3,7 @@ name: Publish Speed Telly Fabric/Ornithe Gen2 release
 on:
   push:
     branches:
-      - "release/v1.7.13-ornithe-gen2"
+      - "release/v1.7.14-ornithe-gen2"
 
 permissions:
   contents: write
@@ -52,6 +52,7 @@ jobs:
           grep -Fxq 'fabric.mod.json' /tmp/speed-telly-jar-contents.txt
           grep -Fxq 'sprintbridge.mixins.json' /tmp/speed-telly-jar-contents.txt
           grep -Fxq 'dev/sprintbridge/client/mixin/GuiConnectingMixin.class' /tmp/speed-telly-jar-contents.txt
+          grep -Fxq 'dev/sprintbridge/client/SpeedTellyControls.class' /tmp/speed-telly-jar-contents.txt
           if grep -Fq 'dev/sprintbridge/client/mixin/GuiConnectingGuardMixin.class' /tmp/speed-telly-jar-contents.txt; then
             echo "The obsolete marker-only guard must not be packaged."
             exit 1
@@ -66,9 +67,9 @@ jobs:
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.7.13-ornithe-gen2
+          tag_name: v1.7.14-ornithe-gen2
           target_commitish: ${{ github.sha }}
-          name: Speed Telly 1.7.13 — Fabric / Ornithe Gen 2 (Minecraft 1.8.9)
+          name: Speed Telly 1.7.14 — Fabric / Ornithe Gen 2 (Minecraft 1.8.9)
           draft: false
           prerelease: true
           files: |
@@ -77,7 +78,13 @@ jobs:
           body: |
             Fabric / Ornithe Gen 2 port targeting Minecraft 1.8.9 and OneClient 2.14.1.
 
-            The release job performs a clean Java 25 Gradle build and verifies that the remapped runtime JAR contains its Fabric metadata, Mixin configuration, and functional pre-connection server guard.
+            New in 1.7.14:
+            - Camera & CPS settings page with a deterministic turn-curve control.
+            - Fixed assisted-click ceiling from 1 to 20 CPS; no click randomization is used.
+            - Optional manual mouse takeover that cancels the current assisted segment and restores player control.
+            - Settings persist separately from movement presets.
+
+            The release job performs a clean Java 25 Gradle build and verifies that the remapped runtime JAR contains its Fabric metadata, Mixin configuration, functional pre-connection server guard and control-settings class.
 
             **Runtime note:** CI can verify compilation and packaging, but cannot launch the proprietary OneClient distribution. Treat this as a prerelease pending a live OneClient 2.14.1 startup and in-game smoke test.
         env:
