@@ -2745,7 +2745,7 @@ public final class SprintBridge {
         if (client.objectMouseOver == null || client.objectMouseOver.typeOfHit != MovingObjectPosition.MovingObjectType.MISS) return;
         if (UseClick.press(client)) {
             missedClick = true;
-            if (client.gameSettings.keyBindUseItem.isPressed()) Legacy.use(client);
+            if (client.gameSettings.keyBindUseItem.isPressed()) UseClick.queueAdditionalPress(client);
             UseClick.release(client);
         }
     }
