@@ -211,8 +211,9 @@ public final class SprintBridge {
     /** Hand camera and movement control back to the player after an explicit mouse takeover. */
     public static void manualMouseOverride() {
         Minecraft client = Minecraft.getMinecraft();
-        if (runner == null || runner != client.thePlayer) return;
         UseClick.release(client);
+        FINISH.reset();
+        if (runner == null || runner != client.thePlayer) return;
         clear();
         waitForRelease = activate != null && activate.isKeyDown();
     }
