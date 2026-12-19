@@ -44,7 +44,22 @@ final class SpeedTellyControls {
     static int maxCps() { return maxCps; }
 
     static void setMaxCps(int value) {
-        maxCps = clamp(value, 1, 30);
+        int next = clamp(value, 1, 30);
+        if (maxCps == next) return;
+        maxCps = next;
+        save();
+    }
+
+    static void setManualMouseTakeover(boolean value) {
+        if (manualMouseTakeover == value) return;
+        manualMouseTakeover = value;
+        save();
+    }
+
+    static void setRandomSingleplayerTurns(boolean value) {
+        if (randomSingleplayerTurns == value) return;
+        randomSingleplayerTurns = value;
+        save();
     }
 
     static boolean manualMouseTakeover() { return manualMouseTakeover; }
