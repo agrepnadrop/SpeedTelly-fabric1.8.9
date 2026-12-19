@@ -46,10 +46,18 @@ public final class SpeedTellyOneConfig extends Config {
 
     private SpeedTellyOneConfig() {
         super("sprintbridge", "Speed Telly", Category.UTILITY);
+        SprintBridge.Settings current = SprintBridge.settings();
+        turnRight = current.turnRight();
+        changeBlocks = current.changeBlocks();
+        centered = current.centered();
+        turnAmount = current.turnWhilePlacing();
+        maxCps = SpeedTellyControls.maxCps();
+        manualMouseTakeover = SpeedTellyControls.manualMouseTakeover();
+        randomSingleplayerTurns = SpeedTellyControls.randomSingleplayerTurns();
     }
 
     private static OneConfigKeybind bind(int key, String id) {
-        return KeybindHelper.builder().key(key).build();
+        return key > 0 ? KeybindHelper.builder().key(key).build() : KeybindHelper.builder().build();
     }
 
     public static void initialize() {
@@ -59,8 +67,9 @@ public final class SpeedTellyOneConfig extends Config {
 
     /** Apply profile edits live; OneConfig writes the values into its own active profile. */
     private static boolean setKey(net.minecraft.client.settings.KeyBinding binding, int code) {
-        if (binding == null || binding.getKeyCode() == code) return false;
-        binding.setKeyCode(code);
+        int mappedCode = code < 0 ? Keyboard.KEY_NONE : code;
+        if (binding == null || binding.getKeyCode() == mappedCode) return false;
+        binding.setKeyCode(mappedCode);
         return true;
     }
 
@@ -78,6 +87,7 @@ public final class SpeedTellyOneConfig extends Config {
         mappingsChanged |= setKey(SprintBridge.classicBinding(), c.classic.boundCode);
         mappingsChanged |= setKey(SprintBridge.queueBinding(), c.queue.boundCode);
         if (mappingsChanged) net.minecraft.client.settings.KeyBinding.resetKeyBindingArrayAndHash();
+        SprintBridge.disableLegacySettingsKey();
         SpeedTellyControls.setMaxCps(c.maxCps);
         SpeedTellyControls.setManualMouseTakeover(c.manualMouseTakeover);
         SpeedTellyControls.setRandomSingleplayerTurns(c.randomSingleplayerTurns);
