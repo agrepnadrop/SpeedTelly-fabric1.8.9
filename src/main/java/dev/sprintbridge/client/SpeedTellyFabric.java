@@ -25,6 +25,10 @@ public final class SpeedTellyFabric implements ClientModInitializer {
         LOGGER.info("Speed Telly 1.7.18 initialized for Minecraft 1.8.9 / Fabric.");
     }
 
+    public static void saveKeybindings() {
+        if (initialized) SprintBridge.saveKeybindings();
+    }
+
     public static boolean isInitialized() {
         return initialized;
     }
