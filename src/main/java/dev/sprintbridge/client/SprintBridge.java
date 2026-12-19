@@ -636,6 +636,32 @@ public final class SprintBridge {
         }
     }
 
+    static void oneConfigKey(String id, boolean pressed) {
+        KeyBinding binding;
+        if ("hold".equals(id)) binding = activate;
+        else if ("unbraked".equals(id)) binding = unbraked;
+        else if ("flat".equals(id)) binding = flats;
+        else if ("clutch".equals(id)) binding = clutchHH;
+        else if ("turn".equals(id)) binding = toggleDirection;
+        else if ("blocks".equals(id)) binding = toggleBlocks;
+        else if ("classic".equals(id)) binding = classicStyle;
+        else if ("queue".equals(id)) binding = queueMissKey;
+        else return;
+        if (binding == null) return;
+        int code = binding.getKeyCode();
+        if (code > 0) {
+            KeyBinding.setKeyBindState(code, pressed);
+            if (pressed) KeyBinding.onTick(code);
+        }
+    }
+
+    static void applyOneConfigSettings(boolean right, boolean blocks, boolean centered, int turn) {
+        if (right != placeRight) toggleTurnDirection();
+        if (blocks != changeBlocks) toggleBlockStacks();
+        if (centered != centeredSelected) toggleClassicStyle();
+        setPlacementTurnAmount(turn);
+    }
+
     static void saveKeybindings() {
         KeybindPersistence.save(
                 new KeyBinding[] { activate, unbraked, flats, clutchHH, toggleDirection,
