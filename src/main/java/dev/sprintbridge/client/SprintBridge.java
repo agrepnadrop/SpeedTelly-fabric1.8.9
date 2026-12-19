@@ -636,6 +636,14 @@ public final class SprintBridge {
         }
     }
 
+    static void saveKeybindings() {
+        KeybindPersistence.save(
+                new KeyBinding[] { activate, unbraked, flats, clutchHH, toggleDirection,
+                        toggleBlocks, classicStyle, queueMissKey, openSettings },
+                new String[] { "hold", "unbraked", "flat", "clutch_hh", "turn_direction",
+                        "blocks_changer", "classic_style", "queue_miss", "open_settings" });
+    }
+
     static void queueMiss() { queuedMissPlayer = Minecraft.getMinecraft().thePlayer; }
     static boolean missQueued() { return queuedMissPlayer != null; }
 
