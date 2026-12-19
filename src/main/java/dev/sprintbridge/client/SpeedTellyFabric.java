@@ -21,6 +21,7 @@ public final class SpeedTellyFabric implements ClientModInitializer {
     public static void onGameReady() {
         if (initialized) return;
         SprintBridge.init();
+        SpeedTellyOneConfig.initialize();
         initialized = true;
         LOGGER.info("Speed Telly 1.7.18 initialized for Minecraft 1.8.9 / Fabric.");
     }
@@ -36,6 +37,7 @@ public final class SpeedTellyFabric implements ClientModInitializer {
     public static void tickStart() {
         if (!initialized) return;
         Minecraft mc = Minecraft.getMinecraft();
+        SpeedTellyOneConfig.sync();
         SprintBridge.tickLook();
         SprintBridge.queueUse(mc);
         MovementKeys.update(mc);
