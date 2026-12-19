@@ -636,6 +636,15 @@ public final class SprintBridge {
         }
     }
 
+    static KeyBinding activateBinding() { return activate; }
+    static KeyBinding unbrakedBinding() { return unbraked; }
+    static KeyBinding flatBinding() { return flats; }
+    static KeyBinding clutchBinding() { return clutchHH; }
+    static KeyBinding turnBinding() { return toggleDirection; }
+    static KeyBinding blocksBinding() { return toggleBlocks; }
+    static KeyBinding classicBinding() { return classicStyle; }
+    static KeyBinding queueBinding() { return queueMissKey; }
+
     static void oneConfigKey(String id, boolean pressed) {
         KeyBinding binding;
         if ("hold".equals(id)) binding = activate;
