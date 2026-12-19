@@ -1,6 +1,5 @@
 package dev.sprintbridge.client;
 
-import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
 import org.polyfrost.oneconfig.api.config.v1.Config;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Keybind;
@@ -12,7 +11,6 @@ import org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind;
 /** Speed Telly settings owned and persisted by OneConfig profiles. */
 public final class SpeedTellyOneConfig extends Config {
     private static SpeedTellyOneConfig INSTANCE;
-    private boolean applied;
 
     @Switch(title = "Turn right", category = "Movement")
     public boolean turnRight = true;
@@ -51,10 +49,7 @@ public final class SpeedTellyOneConfig extends Config {
     }
 
     private static OneConfigKeybind bind(int key, String id) {
-        return KeybindHelper.builder().key(key).action(pressed -> {
-            SprintBridge.oneConfigKey(id, pressed);
-            return true;
-        }).build();
+        return KeybindHelper.builder().key(key).build();
     }
 
     public static void initialize() {
@@ -63,15 +58,26 @@ public final class SpeedTellyOneConfig extends Config {
     }
 
     /** Apply profile edits live; OneConfig writes the values into its own active profile. */
+    private static boolean setKey(net.minecraft.client.settings.KeyBinding binding, int code) {
+        if (binding == null || binding.getKeyCode() == code) return false;
+        binding.setKeyCode(code);
+        return true;
+    }
+
     public static void sync() {
         SpeedTellyOneConfig c = INSTANCE;
         if (c == null) return;
-        if (!c.applied) {
-            SprintBridge.applyOneConfigSettings(c.turnRight, c.changeBlocks, c.centered, c.turnAmount);
-            c.applied = true;
-        } else {
-            SprintBridge.applyOneConfigSettings(c.turnRight, c.changeBlocks, c.centered, c.turnAmount);
-        }
+        SprintBridge.applyOneConfigSettings(c.turnRight, c.changeBlocks, c.centered, c.turnAmount);
+        boolean mappingsChanged = false;
+        mappingsChanged |= setKey(SprintBridge.activateBinding(), c.hold.boundCode);
+        mappingsChanged |= setKey(SprintBridge.unbrakedBinding(), c.unbraked.boundCode);
+        mappingsChanged |= setKey(SprintBridge.flatBinding(), c.flat.boundCode);
+        mappingsChanged |= setKey(SprintBridge.clutchBinding(), c.clutch.boundCode);
+        mappingsChanged |= setKey(SprintBridge.turnBinding(), c.turn.boundCode);
+        mappingsChanged |= setKey(SprintBridge.blocksBinding(), c.blocks.boundCode);
+        mappingsChanged |= setKey(SprintBridge.classicBinding(), c.classic.boundCode);
+        mappingsChanged |= setKey(SprintBridge.queueBinding(), c.queue.boundCode);
+        if (mappingsChanged) net.minecraft.client.settings.KeyBinding.resetKeyBindingArrayAndHash();
         SpeedTellyControls.setMaxCps(c.maxCps);
         SpeedTellyControls.setManualMouseTakeover(c.manualMouseTakeover);
         SpeedTellyControls.setRandomSingleplayerTurns(c.randomSingleplayerTurns);
