@@ -19,11 +19,13 @@ repositories {
     maven { url = 'https://maven.ornithemc.net/releases' }
     maven { url = 'https://maven.ornithemc.net/snapshots' }
     maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://repo.polyfrost.org/releases' }
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "org.polyfrost.oneconfig:1.8.9-ornithe:1.11.2"
 
     // This source tree retains the original Forge/MCP 1.8.9 names.
     // Use MCP stable_20 directly rather than Feather's distinct named namespace.
