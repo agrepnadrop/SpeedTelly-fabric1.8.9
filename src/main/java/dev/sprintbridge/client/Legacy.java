@@ -38,7 +38,7 @@ final class Legacy {
         }
     }
     static KeyBinding bind(String id,int code) {
-        KeyBinding key=new KeyBinding("key.sprintbridge."+id,code,"key.categories.movement");
+        KeyBinding key=new KeyBinding("key.sprintbridge."+id,KeybindPersistence.restore(id, code),"key.categories.movement");
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.gameSettings == null) {
             throw new IllegalStateException("Minecraft GameSettings is not ready; key bindings must be registered after startGame");
