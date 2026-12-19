@@ -636,6 +636,13 @@ public final class SprintBridge {
         }
     }
 
+    static void disableLegacySettingsKey() {
+        if (openSettings != null && openSettings.getKeyCode() != org.lwjgl.input.Keyboard.KEY_NONE) {
+            openSettings.setKeyCode(org.lwjgl.input.Keyboard.KEY_NONE);
+            KeyBinding.resetKeyBindingArrayAndHash();
+        }
+    }
+
     static KeyBinding activateBinding() { return activate; }
     static KeyBinding unbrakedBinding() { return unbraked; }
     static KeyBinding flatBinding() { return flats; }
